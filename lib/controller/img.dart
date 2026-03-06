@@ -1,4 +1,3 @@
-import 'dart:nativewrappers/_internal/vm/lib/typed_data_patch.dart' hide Uint8List;
 import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
@@ -18,9 +17,9 @@ class Img {
     // 이미지 px로 변환
     // pixelRatio는 논리 픽셀(Logical Pixel) → 실제 픽셀(Physical Pixel) 변환 비율
     // pixelRatio가 높을수록 이미지가 더 선명
-    final image = await boundary.toImage(pixelRatio: 3.0);
+    final image = await boundary.toImage(pixelRatio: 5.0);
 
-    final byteData = await image.toByteData(format: ImageByteFormat.png);
+    final byteData = await image.toByteData(format: ImageByteFormat.png); // 이미지 byte로 변환
     print(byteData?.buffer.asUint8List());
     return byteData?.buffer.asUint8List(); // Uint8List로 변환
   }

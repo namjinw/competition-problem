@@ -1,7 +1,14 @@
+import 'package:channel/controller/userCon.dart';
 import 'package:channel/screen/home.dart';
+import 'package:channel/util/utils.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+void main() async {
+
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await UserController.init();
+
   runApp(const MyApp());
 }
 
@@ -15,6 +22,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        fontFamily: font
       ),
       home: HomePage(),
     );
